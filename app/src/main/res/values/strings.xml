@@ -1,0 +1,176 @@
+<resources>
+    <string name="app_name">واتساب</string>
+
+    <!-- Common -->
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_search">بحث</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_send">إرسال</string>
+    <string name="action_more_options">خيارات إضافية</string>
+    <string name="action_camera">كاميرا</string>
+    <string name="action_coming_soon">هذه الميزة قادمة قريباً</string>
+    <string name="unknown">غير معروف</string>
+    <string name="from_label">من</string>
+    <string name="meta_label">ميتا</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">أهلاً بك في واتساب</string>
+    <string name="welcome_agree_prefix">اقرأ </string>
+    <string name="welcome_privacy_policy">سياسة الخصوصية</string>
+    <string name="welcome_agree_middle"> واضغط على «الموافقة والمتابعة» للموافقة على </string>
+    <string name="welcome_terms">شروط الخدمة.</string>
+    <string name="welcome_agree_button">الموافقة والمتابعة</string>
+
+    <!-- Auth / Registration -->
+    <string name="auth_title">تسجيل الدخول إلى واتساب</string>
+    <string name="auth_subtitle">اختر طريقة التسجيل المناسبة لك. رقم الهاتف اختياري تماماً.</string>
+    <string name="auth_tab_email">البريد الإلكتروني</string>
+    <string name="auth_tab_phone_optional">رقم الهاتف (اختياري)</string>
+    <string name="auth_mode_login">تسجيل الدخول</string>
+    <string name="auth_mode_signup">إنشاء حساب</string>
+    <string name="auth_email_label">البريد الإلكتروني</string>
+    <string name="auth_email_placeholder">example@email.com</string>
+    <string name="auth_password_label">كلمة المرور</string>
+    <string name="auth_confirm_password_label">تأكيد كلمة المرور</string>
+    <string name="auth_show_password">إظهار كلمة المرور</string>
+    <string name="auth_hide_password">إخفاء كلمة المرور</string>
+    <string name="auth_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="auth_forgot_password_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_forgot_password_desc">أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.</string>
+    <string name="auth_send_reset_link">إرسال الرابط</string>
+    <string name="auth_reset_email_sent">تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني</string>
+    <string name="auth_login_button">دخول</string>
+    <string name="auth_signup_button">إنشاء الحساب</string>
+    <string name="auth_or_divider">أو المتابعة باستخدام</string>
+    <string name="auth_google_button">المتابعة بحساب Google</string>
+    <string name="auth_phone_optional_badge">اختياري</string>
+    <string name="auth_phone_header">التحقق برقم الهاتف (اختياري)</string>
+    <string name="auth_phone_subtitle">يمكنك التسجيل برقم هاتفك عبر رسالة SMS أو استخدام البريد الإلكتروني أو Google بدون رقم هاتف.</string>
+    <string name="auth_phone_number_label">رقم الهاتف</string>
+    <string name="auth_send_otp">إرسال رمز التحقق</string>
+    <string name="auth_enter_otp">أدخل رمز التحقق (OTP)</string>
+    <string name="auth_otp_placeholder">أدخل الرمز المكون من 6 أرقام</string>
+    <string name="auth_verify_otp">تأكيد الرمز</string>
+    <string name="auth_change_number">تغيير رقم الهاتف</string>
+    <string name="auth_use_email_instead">استخدام البريد الإلكتروني أو Google بدلاً من ذلك</string>
+    <string name="auth_error_empty_email">يرجى إدخال البريد الإلكتروني</string>
+    <string name="auth_error_invalid_email">صيغة البريد الإلكتروني غير صحيحة</string>
+    <string name="auth_error_empty_password">يرجى إدخال كلمة المرور</string>
+    <string name="auth_error_short_password">كلمة المرور يجب أن تكون 6 أحرف على الأقل</string>
+    <string name="auth_error_password_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="auth_error_invalid_phone">يرجى إدخال رقم هاتف صحيح</string>
+    <string name="auth_error_invalid_otp">يرجى إدخال رمز تحقق صحيح</string>
+    <string name="auth_error_google_not_configured">تسجيل الدخول عبر Google غير مهيأ بعد. أضف GOOGLE_WEB_CLIENT_ID في لوحة الأسرار (Secrets) أو فعّله في Firebase Console.</string>
+    <string name="auth_error_google_cancelled">تم إلغاء تسجيل الدخول بحساب Google</string>
+    <string name="auth_error_google_failed">تعذر تسجيل الدخول بحساب Google</string>
+    <string name="auth_error_verification_not_started">لم يتم بدء التحقق أو المعرف غير صالح</string>
+    <string name="auth_error_generic">حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى.</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_chats">الدردشات</string>
+    <string name="nav_updates">التحديثات</string>
+    <string name="nav_communities">المجتمعات</string>
+    <string name="nav_calls">المكالمات</string>
+
+    <!-- Home -->
+    <string name="home_add_contact">إضافة جهة اتصال</string>
+    <string name="home_new_group">مجموعة جديدة</string>
+    <string name="home_new_broadcast">رسالة جماعية جديدة</string>
+    <string name="home_linked_devices">الأجهزة المرتبطة</string>
+    <string name="home_starred_messages">الرسائل المميزة بنجمة</string>
+    <string name="home_profile">الملف الشخصي</string>
+    <string name="home_settings">الإعدادات</string>
+    <string name="home_logout">تسجيل الخروج</string>
+    <string name="home_no_chats">لا توجد دردشات بعد</string>
+    <string name="home_no_chats_hint">اضغط على زر + لبدء محادثة جديدة</string>
+    <string name="home_open_chat_error">حدث خطأ أثناء فتح الدردشة</string>
+    <string name="home_add_contact_title">إضافة جهة اتصال جديدة</string>
+    <string name="home_add_contact_hint">أدخل رقم الهاتف أو البريد الإلكتروني</string>
+    <string name="home_searching">جاري البحث...</string>
+    <string name="home_user_found">تم العثور على المستخدم: %1$s</string>
+    <string name="home_user_not_found">لم يتم العثور على المستخدم</string>
+    <string name="home_enter_query_error">يرجى إدخال رقم هاتف أو بريد إلكتروني</string>
+    <string name="home_add_to_chat">إضافة إلى الدردشات</string>
+    <string name="home_meta_ai">مساعد ميتا الذكي</string>
+    <string name="home_new_group_soon">ميزة المجموعات الجديدة قادمة قريباً</string>
+    <string name="home_new_broadcast_soon">ميزة الرسائل الجماعية قادمة قريباً</string>
+    <string name="home_linked_devices_soon">ميزة الأجهزة المرتبطة قادمة قريباً</string>
+    <string name="home_starred_soon">ميزة الرسائل المميزة بنجمة قادمة قريباً</string>
+    <string name="home_camera_soon">ميزة الكاميرا قادمة قريباً</string>
+
+    <!-- Chat -->
+    <string name="chat_default_contact">جهة اتصال</string>
+    <string name="chat_call">اتصال</string>
+    <string name="chat_security_banner">الرسائل والمكالمات مشفرة تماماً بين الطرفين. لا يمكن لأحد خارج هذه الدردشة قراءتها أو الاستماع إليها أو مشاركتها. تعرّف على المزيد</string>
+    <string name="chat_message_placeholder">رسالة</string>
+    <string name="chat_attachment">مرفق</string>
+    <string name="chat_voice_message">رسالة صوتية</string>
+    <string name="chat_delete_title">حذف الرسالة</string>
+    <string name="chat_delete_message">هل أنت متأكد أنك تريد حذف هذه الرسالة؟</string>
+    <string name="chat_time_just_now">الآن</string>
+    <string name="chat_time_minutes_ago">منذ %1$d د</string>
+    <string name="chat_time_hours_ago">منذ %1$d س</string>
+    <string name="chat_default_message">رسالة</string>
+
+    <!-- AI Chat -->
+    <string name="ai_title">مساعد ميتا الذكي</string>
+    <string name="ai_welcome">مرحباً! أنا هنا لمساعدتك. اسألني أي شيء!</string>
+    <string name="ai_typing">مساعد ميتا يكتب الآن</string>
+
+    <!-- Profile -->
+    <string name="profile_title">الملف الشخصي</string>
+    <string name="profile_setup_title">إعداد الملف الشخصي</string>
+    <string name="profile_setup_subtitle">أدخل بياناتك للبدء في استخدام واتساب</string>
+    <string name="profile_name_label">الاسم</string>
+    <string name="profile_status_label">الحالة</string>
+    <string name="profile_about_label">الأخبار</string>
+    <string name="profile_phone_optional_label">رقم الهاتف (اختياري)</string>
+    <string name="profile_email_label">البريد الإلكتروني</string>
+    <string name="profile_photo_desc">الصورة الشخصية</string>
+    <string name="profile_no_phone">لم يُضف رقم هاتف (اختياري)</string>
+    <string name="profile_saved">تم حفظ الملف الشخصي بنجاح</string>
+
+    <!-- Updates / Status -->
+    <string name="updates_title">التحديثات</string>
+    <string name="updates_status">الحالة</string>
+    <string name="updates_my_status">حالتي</string>
+    <string name="updates_my_status_hint">اضغط لإضافة تحديث للحالة</string>
+    <string name="updates_channels">القنوات</string>
+    <string name="updates_channels_desc">تابع أحدث الموضوعات التي تهمك. اكتشف قنوات للمتابعة أدناه.</string>
+    <string name="updates_find_channels">البحث عن قنوات للمتابعة</string>
+    <string name="updates_follow">متابعة</string>
+    <string name="updates_following">متابع</string>
+    <string name="updates_create_channel">إنشاء قناة</string>
+
+    <!-- Communities -->
+    <string name="communities_title">المجتمعات</string>
+    <string name="communities_start_new">إنشاء مجتمع جديد</string>
+    <string name="communities_popular">مجتمعات شائعة</string>
+
+    <!-- Calls -->
+    <string name="calls_title">المكالمات</string>
+    <string name="calls_favorites">المفضلة</string>
+    <string name="calls_start_new">بدء مكالمة جديدة</string>
+    <string name="calls_recent">المكالمات الأخيرة</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_account">الحساب</string>
+    <string name="settings_privacy">الخصوصية</string>
+    <string name="settings_chats">الدردشات</string>
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_storage">التخزين والبيانات</string>
+    <string name="settings_help">المساعدة</string>
+    <string name="settings_invite">دعوة صديق</string>
+    <string name="settings_account_center">مركز الحسابات</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_light">الوضع الفاتح</string>
+    <string name="settings_theme_dark">الوضع الداكن</string>
+</resources>
