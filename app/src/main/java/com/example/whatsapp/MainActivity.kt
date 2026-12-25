@@ -15,6 +15,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.whatsapp.presentation.navigation.WhatsAppNavigationSystem
 import com.example.whatsapp.presentation.viewmodels.ThemeViewModel
 import com.example.whatsapp.ui.theme.WhatsappTheme
+import com.example.whatsapp.util.configureAppCheck
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
 
@@ -32,6 +33,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureAppCheck(this, intent)
         enableEdgeToEdge()
         setContent {
             val themeViewModel: ThemeViewModel = hiltViewModel()

@@ -67,7 +67,7 @@
     <string name="auth_error_password_mismatch">كلمتا المرور غير متطابقتين</string>
     <string name="auth_error_invalid_phone">يرجى إدخال رقم هاتف صحيح</string>
     <string name="auth_error_invalid_otp">يرجى إدخال رمز تحقق صحيح</string>
-    <string name="auth_error_google_not_configured">تسجيل الدخول عبر Google غير مهيأ بعد. أضف GOOGLE_WEB_CLIENT_ID في لوحة الأسرار (Secrets) أو فعّله في Firebase Console.</string>
+    <string name="auth_error_google_not_configured">تسجيل الدخول عبر Google غير مهيأ في google-services.json بعد. أضف بصمة SHA-1 في Firebase Console ثم أعد تنزيل ملف google-services.json.</string>
     <string name="auth_error_google_cancelled">تم إلغاء تسجيل الدخول بحساب Google</string>
     <string name="auth_error_google_failed">تعذر تسجيل الدخول بحساب Google</string>
     <string name="auth_error_verification_not_started">لم يتم بدء التحقق أو المعرف غير صالح</string>
@@ -98,7 +98,7 @@
     <string name="home_user_not_found">لم يتم العثور على المستخدم</string>
     <string name="home_enter_query_error">يرجى إدخال رقم هاتف أو بريد إلكتروني</string>
     <string name="home_add_to_chat">إضافة إلى الدردشات</string>
-    <string name="home_meta_ai">مساعد ميتا الذكي</string>
+    <string name="home_meta_ai">مساعد Gemini الذكي</string>
     <string name="home_new_group_soon">ميزة المجموعات الجديدة قادمة قريباً</string>
     <string name="home_new_broadcast_soon">ميزة الرسائل الجماعية قادمة قريباً</string>
     <string name="home_linked_devices_soon">ميزة الأجهزة المرتبطة قادمة قريباً</string>
@@ -120,9 +120,12 @@
     <string name="chat_default_message">رسالة</string>
 
     <!-- AI Chat -->
-    <string name="ai_title">مساعد ميتا الذكي</string>
-    <string name="ai_welcome">مرحباً! أنا هنا لمساعدتك. اسألني أي شيء!</string>
-    <string name="ai_typing">مساعد ميتا يكتب الآن</string>
+    <string name="ai_title">مساعد Gemini الذكي</string>
+    <string name="ai_welcome">مرحباً! أنا مساعد Gemini الذكي. اسألني أي شيء بالعربية أو بأي لغة!</string>
+    <string name="ai_typing">Gemini يكتب الآن</string>
+    <string name="ai_error_empty">لم يُرجع النموذج أي استجابة. يرجى المحاولة مرة أخرى.</string>
+    <string name="ai_error_timeout">انتهت مهلة الاستجابة. يرجى المحاولة مرة أخرى.</string>
+    <string name="ai_error_generic">تعذر الحصول على رد من Gemini: %1$s</string>
 
     <!-- Profile -->
     <string name="profile_title">الملف الشخصي</string>

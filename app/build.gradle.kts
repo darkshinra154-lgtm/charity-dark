@@ -55,6 +55,7 @@ android {
 
     kotlinOptions {
         jvmTarget = "11"
+        freeCompilerArgs += listOf("-Xskip-metadata-version-check")
     }
 
     buildFeatures {
@@ -78,17 +79,22 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.ui.graphics)
-    implementation(libs.firebase.database)
+    // implementation(libs.firebase.database)
 
 
     // Firebase BoM
-    implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
 
     // Firebase Auth
-    implementation("com.google.firebase:firebase-auth-ktx")
+    implementation("com.google.firebase:firebase-auth")
 
     // Firebase Realtime Database
-    implementation("com.google.firebase:firebase-database-ktx")
+    implementation("com.google.firebase:firebase-database")
+
+    // Firebase AI Logic & App Check
+    implementation("com.google.firebase:firebase-ai")
+    implementation("com.google.firebase:firebase-appcheck-recaptcha")
+    implementation("com.google.firebase:firebase-appcheck-debug")
 
     implementation("androidx.core:core-ktx:1.12.0")
     implementation(libs.androidx.material3)
@@ -126,8 +132,8 @@ dependencies {
     // Activity Compose (Must for LocalActivity)
     implementation("androidx.activity:activity-compose:1.9.0")
     
-    // OkHttp for API calls
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // OkHttp removed (was only used by GroqApiService)
+    // implementation("com.squareup.okhttp3:okhttp:4.12.0")
     
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")

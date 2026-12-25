@@ -72,8 +72,7 @@ import coil.compose.rememberImagePainter
 import com.example.whatsapp.R
 import com.example.whatsapp.presentation.navigation.Routes
 import com.example.whatsapp.presentation.viewmodels.PhoneAuthViewModel
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
+import com.google.firebase.auth.FirebaseAuth
 
 @Composable
 fun userProfilesetScreen(
@@ -81,7 +80,7 @@ fun userProfilesetScreen(
     navHostController: NavHostController,
     isSetupMode: Boolean = false
 ) {
-    val firebaseAuth = Firebase.auth
+    val firebaseAuth = FirebaseAuth.getInstance()
     val currentUser = firebaseAuth.currentUser
     val verifiedPhone = currentUser?.phoneNumber ?: ""
     val userEmail = currentUser?.email ?: ""

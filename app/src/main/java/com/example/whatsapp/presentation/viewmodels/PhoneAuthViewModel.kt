@@ -16,12 +16,10 @@ import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.whatsapp.BuildConfig
 import com.example.whatsapp.R
 import com.example.whatsapp.models.PhoneAuthUser
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.firebase.Firebase
 import com.google.firebase.FirebaseException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
@@ -32,7 +30,6 @@ import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthOptions
 import com.google.firebase.auth.PhoneAuthProvider
-import com.google.firebase.auth.auth
 import com.google.firebase.database.FirebaseDatabase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -172,11 +169,6 @@ class PhoneAuthViewModel @Inject constructor(
         if (resId != 0) {
             val fromRes = context.getString(resId)
             if (fromRes.isNotBlank()) return fromRes
-        }
-
-        val fromBuildConfig = BuildConfig.GOOGLE_WEB_CLIENT_ID
-        if (fromBuildConfig.isNotBlank() && fromBuildConfig != "your_google_web_client_id_here") {
-            return fromBuildConfig
         }
         return null
     }
@@ -416,7 +408,7 @@ class PhoneAuthViewModel @Inject constructor(
         optionalPhoneNumber: String = ""
     ) {
         if (userId.isEmpty()) return
-        val currentUser = Firebase.auth.currentUser
+        val currentUser = firebaseAuth.currentUser
         val encodedImage = profileImage?.let { convertBitmapToBase64(it) }
         val resolvedPhone = currentUser?.phoneNumber?.takeIf { it.isNotBlank() }
             ?: optionalPhoneNumber.trim()
