@@ -65,7 +65,14 @@ import com.google.firebase.auth.FirebaseAuth
 fun HomeScreen(navHostController: NavHostController, homeBaseViewModel: BaseViewModel) {
     var showPopup by remember { mutableStateOf(false) }
     val chatData by homeBaseViewModel.chatList.collectAsState()
-    val userId = FirebaseAuth.getInstance().currentUser?.uid
+    val userId = remember {
+        try {
+            FirebaseAuth.getInstance().currentUser?.uid
+        } catch (t: Throwable) {
+            Log.e("HomeScreen", "Failed to read current user", t)
+            null
+        }
+    }
     var showMenu by remember { mutableStateOf(false) }
     var hasCheckedSampleContacts by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -252,7 +259,11 @@ fun HomeScreen(navHostController: NavHostController, homeBaseViewModel: BaseView
                                         },
                                         onClick = {
                                             showMenu = false
-                                            FirebaseAuth.getInstance().signOut()
+                                            try {
+                                                FirebaseAuth.getInstance().signOut()
+                                            } catch (t: Throwable) {
+                                                Log.e("HomeScreen", "Failed to sign out", t)
+                                            }
                                             context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
                                                 .edit()
                                                 .putBoolean("isSignedIn", false)

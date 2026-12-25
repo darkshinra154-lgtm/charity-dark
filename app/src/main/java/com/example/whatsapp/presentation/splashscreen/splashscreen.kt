@@ -31,6 +31,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.whatsapp.R
 import com.example.whatsapp.presentation.navigation.Routes
+import android.util.Log
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.delay
 
@@ -38,23 +40,46 @@ import kotlinx.coroutines.delay
 fun SplashScreen(navHostController: NavHostController) {
     val context = LocalContext.current
     val sharedPreferences = context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
-    val isSignedIn = sharedPreferences.getBoolean("isSignedIn", false)
-    val currentUser = FirebaseAuth.getInstance().currentUser
+
+    val hasValidSession = try {
+        val currentProjectId = try {
+            FirebaseApp.getInstance().options.projectId
+        } catch (_: Throwable) {
+            null
+        }
+        val storedProjectId = sharedPreferences.getString("firebase_project_id", null)
+        if (!currentProjectId.isNullOrEmpty() && storedProjectId != currentProjectId) {
+            // Firebase project switched (e.g. during migration); reset stale local session.
+            try {
+                FirebaseAuth.getInstance().signOut()
+            } catch (_: Throwable) {
+            }
+            sharedPreferences.edit()
+                .putString("firebase_project_id", currentProjectId)
+                .putBoolean("isSignedIn", false)
+                .apply()
+            false
+        } else {
+            val isSignedIn = sharedPreferences.getBoolean("isSignedIn", false)
+            val currentUser = FirebaseAuth.getInstance().currentUser
+            isSignedIn && currentUser != null
+        }
+    } catch (t: Throwable) {
+        Log.e("SplashScreen", "Failed to verify auth session", t)
+        false
+    }
 
     LaunchedEffect(Unit) {
         delay(1000)
 
-        if (isSignedIn && currentUser != null) {
-            navHostController.navigate(Routes.HomeScreen.route) {
-                popUpTo(Routes.SplashScreen.route) {
-                    inclusive = true
-                }
-            }
+        val targetRoute = if (hasValidSession) {
+            Routes.HomeScreen.route
         } else {
-            navHostController.navigate(Routes.WelcomeScreen.route) {
-                popUpTo(Routes.SplashScreen.route) {
-                    inclusive = true
-                }
+            Routes.WelcomeScreen.route
+        }
+        navHostController.navigate(targetRoute) {
+            popUpTo(Routes.SplashScreen.route) {
+                inclusive = true
             }
         }
     }

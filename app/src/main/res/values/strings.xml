@@ -176,4 +176,11 @@
     <string name="settings_theme">المظهر</string>
     <string name="settings_theme_light">الوضع الفاتح</string>
     <string name="settings_theme_dark">الوضع الداكن</string>
+
+    <!-- Crash Report -->
+    <string name="crash_title">تم اكتشاف خطأ أدى لإغلاق التطبيق</string>
+    <string name="crash_subtitle">انسخ التفاصيل التالية وأرسلها لنا لإصلاح المشكلة فوراً:</string>
+    <string name="crash_copy_button">نسخ التفاصيل</string>
+    <string name="crash_copied">تم نسخ تفاصيل الخطأ</string>
+    <string name="crash_continue_button">المتابعة إلى التطبيق</string>
 </resources>

@@ -22,9 +22,23 @@ import javax.inject.Inject
 @HiltViewModel
 class BaseViewModel @Inject constructor() : ViewModel() {
 
+    private fun safeAuth(): FirebaseAuth? = try {
+        FirebaseAuth.getInstance()
+    } catch (t: Throwable) {
+        Log.e("BaseViewModel", "FirebaseAuth unavailable", t)
+        null
+    }
+
+    private fun safeDatabase(): FirebaseDatabase? = try {
+        FirebaseDatabase.getInstance()
+    } catch (t: Throwable) {
+        Log.e("BaseViewModel", "FirebaseDatabase unavailable", t)
+        null
+    }
+
     fun searchUserByPhoneNumber(phoneNumber: String, callback: (ChatListModel?) -> Unit) {
 
-        val currentUser = FirebaseAuth.getInstance().currentUser
+        val currentUser = safeAuth()?.currentUser
 
         if (currentUser == null) {
             Log.e("BaseViewModel", "User is Not Authenticated")
@@ -32,7 +46,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
             return
         }
 
-        val databaseReference = FirebaseDatabase.getInstance().getReference("users")
+        val databaseReference = safeDatabase()?.getReference("users") ?: run {
+            callback(null)
+            return
+        }
         databaseReference.orderByChild("phoneNumber").equalTo(phoneNumber)
             .addListenerForSingleValueEvent(object : ValueEventListener {
 
@@ -92,12 +109,15 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     fun searchUserByPhoneOrEmail(query: String, callback: (ChatListModel?) -> Unit) {
         val trimmed = query.trim()
         if (trimmed.contains("@")) {
-            val currentUser = FirebaseAuth.getInstance().currentUser
+            val currentUser = safeAuth()?.currentUser
             if (currentUser == null) {
                 callback(null)
                 return
             }
-            val databaseReference = FirebaseDatabase.getInstance().getReference("users")
+            val databaseReference = safeDatabase()?.getReference("users") ?: run {
+                callback(null)
+                return
+            }
             databaseReference.orderByChild("email").equalTo(trimmed)
                 .addListenerForSingleValueEvent(object : ValueEventListener {
                     override fun onDataChange(snapshot: DataSnapshot) {
@@ -141,7 +161,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
         var loadedFromPrimary = false
         
         // Try loading from users/$userId/chats first (primary location)
-        val userChatRef = FirebaseDatabase.getInstance().getReference("users/$userId/chats")
+        val userChatRef = safeDatabase()?.getReference("users/$userId/chats") ?: run {
+            callback(emptyList())
+            return
+        }
         userChatRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 try {
@@ -213,7 +236,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     }
     
     private fun loadChatsFromRootForUser(userId: String, existingList: MutableList<ChatListModel>, callback: (List<ChatListModel>) -> Unit) {
-        val chatRef = FirebaseDatabase.getInstance().getReference("chats")
+        val chatRef = safeDatabase()?.getReference("chats") ?: run {
+            callback(existingList)
+            return
+        }
         chatRef.orderByChild("userId").equalTo(userId)
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
@@ -280,7 +306,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     }
     
     fun getUserPhoneNumberByName(name: String, callback: (String?) -> Unit) {
-        val databaseReference = FirebaseDatabase.getInstance().getReference("users")
+        val databaseReference = safeDatabase()?.getReference("users") ?: run {
+            callback(null)
+            return
+        }
         databaseReference.orderByChild("name").equalTo(name)
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
@@ -358,7 +387,7 @@ class BaseViewModel @Inject constructor() : ViewModel() {
 
 
     private fun loadChatData() {
-        val currentUserId = FirebaseAuth.getInstance().currentUser?.uid
+        val currentUserId = safeAuth()?.currentUser?.uid
 
         if (currentUserId != null) {
             Log.d("BaseViewModel", "loadChatData called for userId: $currentUserId")
@@ -367,7 +396,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
             val mergedChatList = demoChats.toMutableList()
             
             // Try loading from users/$userId/chats first (primary location)
-            val userChatRef = FirebaseDatabase.getInstance().getReference("users/$currentUserId/chats")
+            val userChatRef = safeDatabase()?.getReference("users/$currentUserId/chats") ?: run {
+                _chatList.value = demoChats
+                return
+            }
             userChatRef.addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     try {
@@ -428,7 +460,7 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     }
     
     private fun loadChatDataFromRoot(currentUserId: String) {
-        val chatRef = FirebaseDatabase.getInstance().getReference("chats")
+        val chatRef = safeDatabase()?.getReference("chats") ?: return
         chatRef.orderByChild("userId").equalTo(currentUserId)
             .addValueEventListener(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
@@ -545,11 +577,12 @@ class BaseViewModel @Inject constructor() : ViewModel() {
 
 
     fun addChat(newChat: ChatListModel) {
-        val currentUserId = FirebaseAuth.getInstance().currentUser?.uid
+        val currentUserId = safeAuth()?.currentUser?.uid
         if (currentUserId != null) {
+            val db = safeDatabase() ?: return
             // Add to both locations for consistency
             // Primary location: users/$userId/chats
-            val userChatRef = FirebaseDatabase.getInstance().getReference("users/$currentUserId/chats").push()
+            val userChatRef = db.getReference("users/$currentUserId/chats").push()
             val chatWithUser = newChat.copy(userId = currentUserId)
             
             // Ensure phoneNumber is set
@@ -564,7 +597,7 @@ class BaseViewModel @Inject constructor() : ViewModel() {
                 Log.d("BaseViewModel", "Chat added successfully to users/$currentUserId/chats")
                 
                 // Also add to root chats node for backward compatibility
-                val rootChatRef = FirebaseDatabase.getInstance().getReference("chats").push()
+                val rootChatRef = db.getReference("chats").push()
                 rootChatRef.setValue(chatToAdd).addOnSuccessListener {
                     Log.d("BaseViewModel", "Chat added successfully to root chats node")
                 }.addOnFailureListener { exception ->
@@ -579,11 +612,12 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     }
 
 
-    private val dataBaseReference = FirebaseDatabase.getInstance().reference
+    private fun getDatabaseReference() = safeDatabase()?.reference
 
     fun sendMessage(senderPhoneNumber: String, receiverPhoneNumber: String, messageText: String) {
         try {
-            val messageId = dataBaseReference.push().key ?: return
+            val dbRef = getDatabaseReference() ?: return
+            val messageId = dbRef.push().key ?: return
             val message = Message(
                 senderPhoneNumber = senderPhoneNumber,
                 message = messageText,
@@ -592,10 +626,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
 
             // Simplified: Store messages in a single location for the current user
             // This works with Firebase Free Tier without complex real-time sync
-            val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+            val currentUserId = safeAuth()?.currentUser?.uid ?: return
             
             // Store messages under current user's messages node
-            dataBaseReference.child("user_messages")
+            dbRef.child("user_messages")
                 .child(currentUserId)
                 .child(receiverPhoneNumber)
                 .child(messageId)
@@ -606,8 +640,8 @@ class BaseViewModel @Inject constructor() : ViewModel() {
                 .addOnFailureListener { e ->
                     Log.e("BaseViewModel", "Error sending message: ${e.message}")
                 }
-        } catch (e: Exception) {
-            Log.e("BaseViewModel", "Error in sendMessage: ${e.message}", e)
+        } catch (t: Throwable) {
+            Log.e("BaseViewModel", "Error in sendMessage: ${t.message}", t)
         }
     }
 
@@ -616,7 +650,8 @@ class BaseViewModel @Inject constructor() : ViewModel() {
         receiverPhoneNumber: String,
         onNewMessage: (Message) -> Unit
     ) {
-        val messageRef = dataBaseReference.child("messages")
+        val dbRef = getDatabaseReference() ?: return
+        val messageRef = dbRef.child("messages")
             .child(senderPhoneNumber)
             .child(receiverPhoneNumber)
 
@@ -658,15 +693,16 @@ class BaseViewModel @Inject constructor() : ViewModel() {
         onMessagesLoaded: (List<Pair<String, Message>>) -> Unit
     ) {
         try {
-            val currentUserId = FirebaseAuth.getInstance().currentUser?.uid
-            if (currentUserId == null) {
-                Log.w("BaseViewModel", "User not authenticated, returning empty messages")
+            val currentUserId = safeAuth()?.currentUser?.uid
+            val dbRef = getDatabaseReference()
+            if (currentUserId == null || dbRef == null) {
+                Log.w("BaseViewModel", "User not authenticated or database unavailable, returning empty messages")
                 onMessagesLoaded(emptyList())
                 return
             }
 
             // Simplified: Load messages from user_messages node
-            val messageRef = dataBaseReference.child("user_messages")
+            val messageRef = dbRef.child("user_messages")
                 .child(currentUserId)
                 .child(receiverPhoneNumber)
 
@@ -730,14 +766,15 @@ class BaseViewModel @Inject constructor() : ViewModel() {
         onFailure: (String) -> Unit
     ) {
         try {
-            val currentUserId = FirebaseAuth.getInstance().currentUser?.uid
-            if (currentUserId == null) {
+            val currentUserId = safeAuth()?.currentUser?.uid
+            val dbRef = getDatabaseReference()
+            if (currentUserId == null || dbRef == null) {
                 onFailure("User not authenticated")
                 return
             }
 
             // Simplified: Delete from user_messages node
-            val messageRef = dataBaseReference.child("user_messages")
+            val messageRef = dbRef.child("user_messages")
                 .child(currentUserId)
                 .child(receiverPhoneNumber)
                 .child(messageId)
@@ -763,10 +800,13 @@ class BaseViewModel @Inject constructor() : ViewModel() {
         receiverPhoneNumber: String,
         onLastMessageFetched: (String, String) -> Unit
     ) {
-        val chatRef = FirebaseDatabase.getInstance().reference
-            .child("messages")
-            .child(senderPhoneNumber)
-            .child(receiverPhoneNumber)
+        val chatRef = getDatabaseReference()
+            ?.child("messages")
+            ?.child(senderPhoneNumber)
+            ?.child(receiverPhoneNumber) ?: run {
+            onLastMessageFetched("لا توجد رسائل", "--:--")
+            return
+        }
 
         chatRef.orderByChild("timestamp").limitToLast(1)
             .addListenerForSingleValueEvent(object : ValueEventListener {
@@ -813,9 +853,12 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     ) {
 
         val chatList = mutableListOf<ChatListModel>()
-        val chatRef = FirebaseDatabase.getInstance().reference
-            .child("chats")
-            .child(currentUserPhoneNumber)
+        val chatRef = getDatabaseReference()
+            ?.child("chats")
+            ?.child(currentUserPhoneNumber) ?: run {
+            onChatListLoaded(emptyList())
+            return
+        }
 
         chatRef.addListenerForSingleValueEvent(object : ValueEventListener {
 
@@ -889,7 +932,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     }
 
     fun getUserNameByPhoneNumber(phoneNumber: String, callback: (String?) -> Unit) {
-        val databaseReference = FirebaseDatabase.getInstance().getReference("users")
+        val databaseReference = safeDatabase()?.getReference("users") ?: run {
+            callback(null)
+            return
+        }
         databaseReference.orderByChild("phoneNumber").equalTo(phoneNumber)
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
@@ -925,7 +971,7 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     }
 
     fun getCurrentUserPhoneNumber(callback: (String?) -> Unit) {
-        val currentUser = FirebaseAuth.getInstance().currentUser
+        val currentUser = safeAuth()?.currentUser
         if (currentUser == null) {
             callback(null)
             return
@@ -940,7 +986,10 @@ class BaseViewModel @Inject constructor() : ViewModel() {
         
         // If not available, get from Firebase database
         val userId = currentUser.uid
-        val userRef = FirebaseDatabase.getInstance().getReference("users").child(userId)
+        val userRef = safeDatabase()?.getReference("users")?.child(userId) ?: run {
+            callback(null)
+            return
+        }
         userRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 try {
@@ -964,7 +1013,7 @@ class BaseViewModel @Inject constructor() : ViewModel() {
     }
 
     fun checkAndPreloadSampleContacts(currentUserId: String) {
-        val chatRef = FirebaseDatabase.getInstance().getReference("chats")
+        val chatRef = safeDatabase()?.getReference("chats") ?: return
         
         // Check if user already has any chats
         chatRef.orderByChild("userId").equalTo(currentUserId)
@@ -1017,8 +1066,9 @@ class BaseViewModel @Inject constructor() : ViewModel() {
             )
         )
 
+        val db = safeDatabase() ?: return
         sampleContacts.forEach { contact ->
-            val chatRef = FirebaseDatabase.getInstance().getReference("chats").push()
+            val chatRef = db.getReference("chats").push()
             val chatWithUser = contact.copy(userId = currentUserId)
             chatRef.setValue(chatWithUser).addOnSuccessListener {
                 Log.d("BaseViewModel", "Sample contact ${contact.name} added successfully")
